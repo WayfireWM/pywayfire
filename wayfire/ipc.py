@@ -549,6 +549,9 @@ class WayfireSocket:
         NOTE: view-pre-map is only received if explicitly subscribed to.
         Mapping may then be delayed until `unblock_view_map` is called.
 
+        NOTE: the `view` field of view-focused may be None, which commonly
+        happens during switcher or overview plugins.
+
         Args:
             events (List[str] | None):
                 List of event names to subscribe to.
