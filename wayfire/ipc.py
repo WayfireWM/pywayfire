@@ -466,6 +466,18 @@ class WayfireSocket:
         message = get_msg_template("window-rules/list-wsets")
         return self.send_json(message)
 
+    def list_events(self):
+        """
+        Retrieves the names of the built-in events that `watch` can subscribe to.
+
+        Plugin-specific (custom) events are not included, since they are not known in advance.
+
+        Returns:
+            The response from sending the JSON message, whose "events" field is a list of event names.
+        """
+        message = get_msg_template("window-rules/list-events")
+        return self.send_json(message)
+
     def wset_info(self, id: int):
         """
         Retrieves information about a specific workspace set.
@@ -531,78 +543,11 @@ class WayfireSocket:
         If no events are provided, the client will receive *all* events
         emitted by Wayfire.
 
-        Supported events:
+        Use `list_events` to get the names of the built-in events.
+        Plugins can emit further events of their own.
 
-        view-focused
-            Emitted when input focus changes.
-            The `view` field may be a toplevel view or None.
-            A None value commonly occurs during switcher or overview plugins.
-
-        view-unmapped
-            Emitted when a view is hidden or closed.
-
-        view-pre-map
-            Emitted immediately before a view is mapped.
-            Mapping may be delayed until `unblock-map` is called.
-            NOTE: This event is only received if explicitly subscribed to.
-
-        view-mapped
-            Emitted when a view becomes visible on screen.
-
-        view-title-changed
-            Emitted when a view title changes.
-
-        view-app-id-changed
-            Emitted when a view application ID changes.
-
-        view-set-output
-            Emitted when a view is moved to another output (monitor).
-
-        view-workspace-changed
-            Emitted when a view changes workspace.
-
-        view-wset-changed
-            Emitted when a view changes workspace set.
-
-        view-geometry-changed
-            Emitted when a view position or size changes.
-
-        view-tiled
-            Emitted when a view is tiled or snapped.
-
-        view-minimized
-            Emitted when a view is minimized or restored.
-
-        view-fullscreen
-            Emitted when a view enters or exits fullscreen.
-
-        view-sticky
-            Emitted when a view becomes sticky or unsticky.
-
-        view-always-on-top
-            Emitted when a view always-on-top state changes.
-
-        workspace-activated
-            Emitted when a workspace is activated.
-
-        wset-workspace-changed
-            Emitted when the active workspace inside a workspace set changes.
-
-        output-gain-focus
-            Emitted when an output gains input focus.
-
-        output-wset-changed
-            Emitted when an output changes workspace set.
-
-        output-layout-changed
-            Emitted when output configuration changes.
-
-        plugin-activation-state-changed
-            Emitted when a plugin is activated or deactivated.
-
-        keyboard-modifier-state-changed
-            Emitted when keyboard modifier keys change state.
-            There could also be other plugin-specific events.
+        NOTE: view-pre-map is only received if explicitly subscribed to.
+        Mapping may then be delayed until `unblock_view_map` is called.
 
         Args:
             events (List[str] | None):
